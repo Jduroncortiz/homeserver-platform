@@ -1,0 +1,117 @@
+/* Area page layout. Shared SCADA component styles live in /style.css. */
+
+body.app-shell main {
+  background: #f2f6fb;
+}
+
+.page-intro {
+  max-width: 1380px;
+  margin: 0 auto 1rem;
+}
+
+.quick-access-grid.section-standalone,
+.apartment-scada.section-standalone {
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quick-access-grid.section-standalone {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+
+.quick-access-grid a {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 94px;
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px solid #d5e4f5;
+  background: #ffffff;
+  text-decoration: none;
+  color: #10243f;
+  box-shadow: 0 10px 22px rgba(27, 55, 88, 0.05);
+}
+
+.quick-access-grid a:hover {
+  border-color: #b7d8ff;
+  box-shadow: 0 14px 28px rgba(23, 105, 194, 0.08);
+  transform: translateY(-1px);
+}
+
+.quick-access-grid a span {
+  color: #1769c2;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quick-access-grid a strong {
+  color: #52647a;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.apartment-scada.section-standalone {
+  display: grid;
+  gap: 1rem;
+}
+
+.scada-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.scada-heading h2 {
+  margin: 0;
+  color: #10243f;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.scada-heading p {
+  margin: 0.25rem 0 0;
+  color: #607086;
+}
+
+.scada-manage-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: #238cf5;
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.scada-manage-link:hover {
+  background: #1769c2;
+}
+
+@media (max-width: 720px) {
+  .page-intro,
+  .quick-access-grid.section-standalone,
+  .apartment-scada.section-standalone {
+    max-width: none;
+  }
+
+  .quick-access-grid.section-standalone {
+    grid-template-columns: 1fr;
+  }
+
+  .scada-heading {
+    display: grid;
+    align-items: start;
+  }
+
+  .scada-manage-link {
+    width: 100%;
+  }
+}

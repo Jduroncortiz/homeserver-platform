@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS home;
+CREATE DATABASE IF NOT EXISTS greenhouse;
+CREATE DATABASE IF NOT EXISTS logexp;
+
+CREATE USER IF NOT EXISTS 'esp32airco'@'%' IDENTIFIED BY 'changeme';
+CREATE USER IF NOT EXISTS 'espuser'@'%' IDENTIFIED BY 'changeme';
+CREATE USER IF NOT EXISTS 'loggerexp'@'%' IDENTIFIED BY 'loggerexp';
+
+GRANT ALL PRIVILEGES ON home.* TO 'esp32airco'@'%';
+GRANT ALL PRIVILEGES ON greenhouse.* TO 'espuser'@'%';
+GRANT ALL PRIVILEGES ON logexp.* TO 'loggerexp'@'%';
+
+FLUSH PRIVILEGES;

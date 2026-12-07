@@ -1,0 +1,17 @@
+.git
+.env
+data/tado/*
+!data/tado/.gitkeep
+data/print-jobs/*
+!data/print-jobs/.gitkeep
+data/backups/*
+!data/backups/.gitkeep
+data/firmware-build/*
+!data/firmware-build/.gitkeep
+data/arduino/*
+!data/arduino/.gitkeep
+tado/tokens.json
+firmware/**/secrets.h
+server/node_modules
+**/__pycache__
+**/*.pyc

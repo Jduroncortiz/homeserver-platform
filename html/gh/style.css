@@ -1,0 +1,800 @@
+.greenhouse-page main nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.greenhouse-page main nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+body.app-shell.greenhouse-page main {
+  padding-bottom: 3rem;
+  margin-bottom: 3rem; /* Added for breathing room */
+}
+
+.greenhouse-health-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 1.5rem 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid #dfe6ef;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(15, 39, 71, 0.04);
+}
+
+.greenhouse-health-banner > div {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.greenhouse-health-banner strong {
+  color: #10243f;
+}
+
+.greenhouse-health-banner span,
+.greenhouse-health-banner small {
+  color: #607086;
+  overflow-wrap: anywhere;
+}
+
+.greenhouse-health-banner.is-ok {
+  border-color: #bfe7cb;
+  background: #f5fcf7;
+}
+
+.greenhouse-health-banner.is-warning {
+  border-color: #f0d1a7;
+  background: #fff8ef;
+}
+
+.greenhouse-health-banner.is-muted {
+  background: #f7f9fc;
+}
+
+
+.dashboard {
+  display:flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.status-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+  padding: 0px 10px 0px 10px
+}
+
+.status-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  width: 220px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.status-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+/* Control section centering */
+.controls {
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem;
+}
+
+.controls form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: white;
+  border-radius : 10px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+
+}
+
+/* LED control section */
+.led-control-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0 1.5rem;
+  padding: 0;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 0rem;
+  margin: 0rem 0;
+}
+
+.led-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0rem 0rem 0rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: white
+}
+
+.led-control h2 {
+  margin-top: 0;
+}
+
+.slider-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.switch-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.switch-container label:first-child {
+  margin-bottom: 0.5rem;
+}
+
+/* Sensor graph section */
+.sensor-graphs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+}
+
+.graph-container {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  min-height: 200px;
+  text-align: center;
+}
+
+
+.chart-frame {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+}
+
+.chart-frame canvas {
+  width: 100% !important;
+  height: 420px !important;
+}
+
+.greenhouse-page .controls form {
+  align-items: stretch;
+}
+
+.greenhouse-page input[type="datetime-local"] {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Slider toggle switch style */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+  margin-top: 1rem;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 28px;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #4CAF50;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+input[type="time"]{
+width: 70px
+} 
+
+/* Options page */
+.controls-options {
+  display:flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.controls-container {
+  display: flex;           /* enables flexbox on div1’s children */
+  flex-direction: row;     /* arrange div2 and div3 horizontally */
+  gap: 20px;               /* space between div2 and div3 */
+}
+
+.controls-set {
+  display: flex;           /* enables flexbox on div1’s children */
+  flex-direction: column;     /* arrange div2 and div3 horizontally */
+  gap: 10px;
+  padding: 10px;
+}
+
+.controls-row {
+  text-align: center
+}
+
+.schedule-container {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.schedule-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule-container th, .schedule-container td {
+  padding: 5px 8px;
+  
+}
+
+.bulk-time {
+  margin-top: 10px;
+}
+
+.inline-input-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px; /* Space between input and button */
+}
+
+.inline-input-button input {
+  flex-grow: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.inline-input-button button {
+  padding: 0.5rem 1rem;
+  background-color: #4CAF50;
+  color: white;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.inline-input-button button:hover {
+  background-color: #45a049;
+}
+
+.interval-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.crop-name-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.crop-name-row + .crop-name-row {
+  margin-top: 0.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .graph-container {
+    width: 100%;
+  }
+    .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+}
+
+@media (max-width: 700px) {
+  .led-control-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .graph-container {
+    width: 90%;
+  }
+  .controls{
+  padding: 0.5rem
+  }
+  .control form{
+  padding: 0rem
+  }
+  .controls-container {
+  display: flex;           /* enables flexbox on div1’s children */
+  flex-direction: column;     /* arrange div2 and div3 horizontally */
+  gap: 0px; 
+                /* space between div2 and div3 */
+  }
+  .dashboard {
+  justify-content: center;
+  
+}
+.schedule-container th, .schedule-container td {
+  padding: 0px 0px 0px 0px;
+  border-bottom: 0px solid #ddd;
+  
+}
+  .controls-section {
+    width: 90%;
+    max-width: 100%;
+  }
+
+  .controls-options {
+    margin: 0 1rem;
+    padding: 1rem;
+  }
+
+  .interval-input-row {
+    grid-template-columns: minmax(0, 1fr) minmax(8.5rem, auto);
+    align-items: stretch;
+  }
+
+  .interval-input-row button {
+    white-space: nowrap;
+  }
+
+  .crop-name-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .crop-name-row button {
+    width: 100%;
+  }
+
+  .soil-calibration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alarm-config-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+
+  .greenhouse-health-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 1rem 1rem;
+  }
+
+}
+
+/*button {
+  font-size: 1rem;
+  margin: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 5px
+}*/
+
+.buttonSchedule {
+  text-align:center
+}
+
+.button-on {
+  background-color: green;
+  color: white;
+}
+
+.button-off {
+  background-color: red;
+  color: white;
+}
+
+.button-default {
+  background-color: gray;
+  color: white;
+}
+
+h1, h2, h3 {
+  margin: 0.5rem 0;
+}
+
+h3 {
+text-align: center}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.settings-note {
+  margin: 0.25rem 0 1rem;
+  color: #555;
+  text-align: center;
+}
+
+.soil-calibration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.soil-calibration-form {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid #dfe6ef;
+  border-radius: 14px;
+  background: #f7f9fc;
+  min-width: 0;
+}
+
+.soil-calibration-form h4 {
+  margin: 0 0 0.25rem;
+}
+
+.soil-calibration-form label {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.soil-calibration-form span {
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.soil-calibration-form input {
+  padding: 0.55rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 8px;
+}
+
+.soil-calibration-form button {
+  margin-top: 0.25rem;
+}
+
+.form-status {
+  min-height: 1.2rem;
+}
+
+.alarm-config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.alarm-config-card {
+  min-width: 0;
+}
+
+.sensor-health-alarm-card {
+  margin: 0 1.5rem 1rem;
+  width: auto;
+  box-sizing: border-box;
+}
+
+.sensor-health-alarm-card .card-heading p {
+  margin: 0.25rem 0 0;
+  color: #607086;
+}
+
+.sensor-health-alarm-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.alarm-toggle-control,
+.sensor-health-timeout-control {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #10243f;
+  font-weight: 700;
+}
+
+.sensor-health-timeout-control input {
+  width: 6rem;
+  min-width: 0;
+}
+
+.button-primary {
+  border: 0;
+  border-radius: 10px;
+  background: #2693f3;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.form-status-text {
+  display: block;
+  margin-top: 0.75rem;
+  color: #607086;
+}
+
+.alarm-table {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.alarm-table-header,
+.alarm-table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(92px, 0.62fr) minmax(92px, 0.62fr);
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.alarm-table-header {
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.alarm-table-row {
+  padding-top: 0.7rem;
+  border-top: 1px solid #dfe6ef;
+}
+
+.alarm-limit-control {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.alarm-limit-control input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 8px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #1e90ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .led-control-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0 1rem;
+  }
+
+  .controls {
+    padding: 0 1rem;
+  }
+
+  .sensor-graphs {
+    padding: 1rem;
+  }
+
+  .graph-container,
+  .controls form {
+    width: 100%;
+  }
+
+  .soil-calibration-grid,
+  .alarm-config-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sensor-health-alarm-card {
+    margin: 0 1rem 1rem;
+  }
+
+  .sensor-health-alarm-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .alarm-toggle-control,
+  .sensor-health-timeout-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sensor-health-timeout-control input,
+  .button-primary {
+    width: 100%;
+  }
+
+  .alarm-table-header,
+  .alarm-table-row {
+    grid-template-columns: minmax(0, 1fr) 88px 88px;
+    gap: 0.45rem;
+  }
+
+  .greenhouse-page .controls form {
+    padding: 1rem;
+  }
+
+  .greenhouse-page .controls-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .greenhouse-page .controls-set {
+    padding: 0;
+    gap: 0.75rem;
+  }
+
+  .greenhouse-page .controls-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    text-align: left;
+  }
+
+  .greenhouse-page .controls-row label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .greenhouse-page input[type="datetime-local"] {
+    width: 100%;
+  }
+
+  .sensor-graphs {
+    gap: 1rem;
+  }
+
+  .graph-container {
+    padding: 1rem;
+    overflow: hidden;
+  }
+
+  .graph-container h3 {
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .chart-frame {
+    min-height: 320px;
+    overflow-x: hidden;
+    padding-bottom: 0;
+  }
+
+  .chart-frame canvas {
+    min-width: 0;
+    height: 320px !important;
+  }
+}
+
+.greenhouse-socket-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 1.5rem 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #dbe4f0;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #31516f;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(15, 39, 71, 0.06);
+}
+
+.greenhouse-socket-status .socket-status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #8fb1df;
+  flex: 0 0 auto;
+}
+
+.greenhouse-socket-status[data-state="connected"] {
+  border-color: #b7e4c7;
+  background: #effaf3;
+  color: #087443;
+}
+
+.greenhouse-socket-status[data-state="connected"] .socket-status-dot {
+  background: #39b86f;
+}
+
+.greenhouse-socket-status[data-state="error"],
+.greenhouse-socket-status[data-state="disconnected"] {
+  border-color: #ffd6a5;
+  background: #fff8ed;
+  color: #9a5b00;
+}
+
+.greenhouse-socket-status[data-state="error"] .socket-status-dot,
+.greenhouse-socket-status[data-state="disconnected"] .socket-status-dot {
+  background: #e69a2d;
+}
+
+@media (max-width: 700px) {
+  .greenhouse-socket-status {
+    margin: 0 1rem 1rem;
+  }
+}

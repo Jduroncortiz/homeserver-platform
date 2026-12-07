@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^homestatus-config\.json$ /php/system/homestatus-config.php [L]

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenhouse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="libs/chart.umd.min.js"></script>
+
+
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="lights.php">Lights</a></li>
+        <li><a href="sensors.php">Sensors</a></li>
+	<li><a href="options.php">Options</a></li>  
+      </ul>
+    </nav>
+    <h1>Greenhouse Control</h1>
+  </header>
+
+  <main>
+    
+  <section class="dashboard">
+    
+    <div class="status-cards">
+      <div class="status-card">
+	<h3 id="cropName1">Set 1 (Last)</h3>
+	<p>Temperature: <span id="temp1">-</span></p>
+	<p>Humidity: <span id="hum1">-</span></p>
+	<p>Soil moisture: <span id="analog1">-</span></p>
+      </div>
+      <div class="status-card">
+	<h3 id="cropName2">Set 2 (Last)</h3>
+	<p>Temperature: <span id="temp2">-</span></p>
+	<p>Humidity: <span id="hum2">-</span></p>
+	<p>Soil moisture: <span id="analog2">-</span></p>
+      </div>
+    </div>
+    
+    <div class="status-cards">
+      <div class="status-card">
+	<h3 id="ledName1">LED 1</h3>
+	<p>Mode: <span id="led1Mode">-</span></p>
+	<p>State: <span id="led1State">-</span></p>
+	<p>Brightness: <span id="led1Brightness">-</span></p>
+      </div>
+      <div class="status-card">
+	<h3 id="ledName2">LED 2</h3>
+	<p>Mode: <span id="led2Mode">-</span></p>
+	<p>State: <span id="led2State">-</span></p>
+	<p>Brightness: <span id="led2Brightness">-</span></p>
+      </div>
+      <div class="status-card">
+	<h3>Logging</h3>
+	<p>Log Mode: <span id="logMode">-</span></p>
+	<p>Sample Rate: <span id="sampleRate">-</span> ms</p>
+      </div>
+    </div>
+    
+    
+  
+  </section>
+
+
+
+    <section class="sensor-graphs">
+      <div class="graph-container">
+        <h3 id="sensorSet1">Sensor Set 1</h3>
+<canvas id="chart1"></canvas>
+        <div id="graph1">[ Graphs for hum1, temp1, analog1 ]</div>
+      </div>
+
+      <div class="graph-container">
+        <h3 id="sensorSet2">Sensor Set 2</h3>
+    <canvas id="chart2"></canvas>
+        <div id="graph2">[ Graphs for hum2, temp2, analog2 ]</div>
+      </div>
+    </section>
+  </main>
+  <!-- Load modular JS files -->
+  <script src="js/config.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/led-control.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/data-fetch.js"></script>
+  <script src="js/crop-names.js"></script>
+
+
+  <!-- Entry point: initialize everything -->
+  <script>
+    connectWebSocket();
+    fetchSensorData();
+    setInterval(fetchSensorData, CONFIG.fetchInterval);
+
+  // Load LED states from database
+  //loadLEDStates();
+    // Load Dashboard status values
+  fetchDashboardStatus();
+  setInterval(fetchDashboardStatus, CONFIG.fetchInterval);
+      loadCropNames();
+
+  </script>
+</body>
+</html>

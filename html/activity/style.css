@@ -1,0 +1,256 @@
+.activity-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.activity-intro button,
+.activity-filter,
+.activity-limit-label select {
+  font: inherit;
+}
+
+.activity-intro button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.activity-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0 1.5rem;
+  margin: 1rem 0;
+}
+
+.activity-summary-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #dfe6ef;
+  box-shadow: 0 8px 20px rgba(15, 39, 71, 0.05);
+}
+
+.activity-summary-card span {
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.activity-summary-card strong {
+  color: #10243f;
+  font-size: 1.15rem;
+}
+
+.activity-card {
+  margin: 0 1.5rem 1.5rem;
+  width: auto;
+  box-sizing: border-box;
+}
+
+.activity-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.activity-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.activity-filter {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d9e3ef;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #31516f;
+}
+
+.activity-filter:hover,
+.activity-filter.is-active {
+  background: #1769c2;
+  border-color: #1769c2;
+  color: #fff;
+}
+
+.activity-limit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #607086;
+}
+
+.activity-limit-label select {
+  min-width: 5.25rem;
+  border: 1px solid #d9e3ef;
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+  background: #fff;
+  color: #10243f;
+}
+
+.activity-status {
+  color: #607086;
+  margin: 0.5rem 0 1rem;
+}
+
+.activity-status:empty {
+  display: none;
+}
+
+.activity-timeline {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-event {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.95rem;
+  border: 1px solid #e4ebf4;
+  border-radius: 16px;
+  background: #fbfdff;
+}
+
+.activity-event-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #eff5ff;
+  color: #1769c2;
+}
+
+.activity-event-icon {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.activity-event-main {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.activity-event-title {
+  color: #10243f;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.activity-event-detail {
+  color: #607086;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.activity-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.activity-event-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #eef5ff;
+  color: #1769c2;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.activity-event-time {
+  color: #607086;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.activity-event.is-alarm .activity-event-icon,
+.activity-event.is-alarm .activity-event-badge {
+  background: #fff4e5;
+  color: #b56a00;
+}
+
+.activity-event.is-open .activity-event-icon,
+.activity-event.is-open .activity-event-badge {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.activity-event.is-notification .activity-event-icon,
+.activity-event.is-notification .activity-event-badge {
+  background: #f0f8f4;
+  color: #087443;
+}
+
+@media (max-width: 700px) {
+  .activity-intro,
+  .activity-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-intro {
+    margin: 0 1rem 1rem;
+    padding: 0;
+  }
+
+  .activity-intro button {
+    width: 100%;
+  }
+
+  .activity-summary-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+
+  .activity-summary-card {
+    text-align: center;
+  }
+
+  .activity-card {
+    margin: 0 1rem 1rem;
+    padding: 1rem;
+  }
+
+  .activity-filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-filter {
+    width: 100%;
+  }
+
+  .activity-event {
+    grid-template-columns: auto 1fr;
+    padding: 0.85rem;
+  }
+
+  .activity-event-time {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+}

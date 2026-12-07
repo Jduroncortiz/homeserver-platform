@@ -1,0 +1,319 @@
+/* Hide schedule cards by default */
+#heatScheduleCard,
+#coolScheduleCard {
+  display: none;
+}
+
+/* Optional: make sensor cards distinct */
+
+.climate-chart {
+  /*width: 100%;
+  flex-grow: 1;
+  aspect-ratio: auto;*/ /* let height adapt */
+}
+
+.chart-range-control {
+  margin: 0.85rem auto 0;
+  max-width: 700px;
+  color: #607086;
+}
+
+.chart-range-control summary {
+  cursor: pointer;
+  width: fit-content;
+  color: #1e5fbf;
+  font-weight: 600;
+}
+
+.chart-range-presets,
+.chart-range-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: end;
+  margin-top: 0.7rem;
+}
+
+.chart-range-presets button,
+.chart-range-form button {
+  border: 1px solid #cfd7e3;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  background: #fff;
+  color: #1e3a5f;
+}
+
+.chart-range-presets button.is-active {
+  background: #1e5fbf;
+  border-color: #1e5fbf;
+  color: #fff;
+}
+
+.chart-range-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.chart-range-form input {
+  border: 1px solid #cfd7e3;
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+
+/* Chart*/
+.climate-chart {
+  width: 700px;
+  height: 300px;
+  max-width: 100%;
+  margin-top: 1rem;
+  max-height: 60vh;     /* Optional max height */
+}
+
+.climate-layout {
+  display: flex;
+  align-items: stretch; /* ✅ key */
+  gap: 1rem;
+}
+
+.reading-columns {
+  display: flex;
+  justify-content: center;   /* ⬅️ tighter centering */
+  gap: 1.2rem;               /* ⬅️ reduce spacing */
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  
+      flex: 0 1 40%; /* shrinkable, with max 40% width */
+  max-width: 400px; /* or any preferred max */
+
+}
+
+.reading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.climate-columns {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* ✅ evenly distributes */
+  flex: 2;
+  gap:0.5rem;
+  max-width:100%;
+}
+
+.status-car {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto 1 0;    /* center it horizontally */
+  padding: 1rem 0.5rem;
+}
+
+/* Fan speed toggle*/
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+  margin: 0 10px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px; width: 18px;
+  left: 3px; bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.schedule-form.hidden {
+  display: none;
+}
+
+.schedule-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.schedule-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.schedule-list button {
+  margin-left: 1rem;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+  background: #dc3545;
+}
+
+.climate-control-card,
+.schedule-card {
+  width: min(320px, 100%);
+}
+
+.climate-status-line {
+  min-height: 2rem;
+}
+
+.mode-options {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.climate-control-card input[type="number"] {
+  width: 5.5rem;
+}
+
+/* Apartment Controls specific*/
+
+.btn-calibrate {
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #6c5ce7; /* violet-ish */
+  color: #fff;
+}
+.btn-calibrate:disabled { opacity: 0.7; cursor: default; }
+.btn-calibrate:hover:not(:disabled) { filter: brightness(0.95); }
+
+
+/* Alarm */
+
+/* Toast container */
+#toast-container {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Toast style */
+.toast {
+  min-width: 220px;
+  max-width: 360px;
+  padding: 12px 14px;
+  background: rgba(20, 20, 20, 0.92);
+  color: #fff;
+  border-radius: 8px;
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  font-size: 0.95rem;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Red flash on card */
+@keyframes alarm-flash {
+  0%   { box-shadow: 0 0 0 rgba(220,53,69,0); background: inherit; }
+  30%  { box-shadow: 0 0 0 3px rgba(220,53,69,0.25); background: #ffecee; }
+  60%  { box-shadow: 0 0 0 6px rgba(220,53,69,0.2);  background: #ffe1e4; }
+  100% { box-shadow: 0 0 0 rgba(220,53,69,0); background: inherit; }
+}
+.status-card.flash-alarm {
+  animation: alarm-flash 1s ease-in-out;
+  border-color: #dc3545 !important;
+}
+
+
+@media (min-width: 601px) and (max-width: 1280px) {
+  .climate-chart {
+      width: 550px;
+    height: auto;
+      max-height: 60vh;     /* Optional max height */
+
+  }
+
+  
+}
+
+@media (max-width: 600px) {
+.climate-chart {
+      width: 550px;
+    height: auto;
+      max-height: 40vh;     /* Optional max height */
+  }
+.status-car {
+  margin-bottom: 1.5rem;
+}
+
+  .status-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .status-card {
+    width: 80%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .climate-layout {
+    flex-direction: column;
+  }
+
+  .readings-column,
+  .climate-columns {
+    width: 100%;
+  }
+
+  .reading-columns {
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+}
+
+
+
+
