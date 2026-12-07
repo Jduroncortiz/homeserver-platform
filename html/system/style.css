@@ -1,0 +1,848 @@
+.page-intro {
+  padding: 0 1.5rem;
+}
+
+.page-intro h1 {
+  margin-bottom: 0.35rem;
+  color: #10243f;
+}
+
+.page-intro p {
+  color: #607086;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.system-config-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.system-config-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.system-config-form span {
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.system-config-form input,
+.system-config-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #10243f;
+}
+
+.system-config-form fieldset {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.system-config-form legend {
+  margin-bottom: 0.2rem;
+  color: #10243f;
+  font-weight: 700;
+}
+
+.checkbox-row {
+  display: flex !important;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem !important;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.notification-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.room-meta-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px 120px;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+.system-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.system-form-actions button,
+.system-form-actions a {
+  width: 210px;
+  max-width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  padding: 0 1.1rem;
+  border-radius: 10px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.system-form-actions a:not(.secondary-button) {
+  border: 0;
+  background: #1e90ff;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.system-form-actions a svg {
+  width: 18px;
+  height: 18px;
+  margin-right: 0.45rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-icon-button {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #10243f;
+}
+
+.room-icon-button svg,
+.room-icon-menu button svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-icon-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 128px;
+  width: 246px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border: 1px solid #d6e0ec;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(15, 39, 71, 0.18);
+}
+
+.room-icon-menu[hidden] {
+  display: none;
+}
+
+.room-icon-menu button {
+  min-width: 0;
+  min-height: 42px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 9px;
+  background: #eff5ff;
+  color: #1769c2;
+}
+
+.room-icon-menu button.is-selected {
+  background: #1769c2;
+  color: #fff;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: #607086;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.danger-button {
+  background: #b42318;
+}
+
+.system-form-actions span {
+  flex: 1 0 100%;
+  min-height: 1.2rem;
+  text-align: center;
+}
+
+
+.system-backup-copy {
+  color: #607086;
+  margin-top: 0;
+}
+
+.backup-export-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #10243f;
+}
+
+.system-links-card {
+  grid-column: 1 / -1;
+}
+
+.system-wol-card,
+.system-rooms-card,
+.system-room-devices-card,
+.system-admin-card,
+.system-setup-card {
+  grid-column: 1 / -1;
+}
+
+.admin-logged-in-panel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-locked {
+  opacity: 0.58;
+}
+
+.compact-config-form {
+  margin-top: 1rem;
+}
+
+.config-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.config-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.85rem;
+  border: 1px solid #dfe6ef;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.config-list-row strong,
+.config-list-row span {
+  display: block;
+}
+
+.config-list-row span {
+  margin-top: 0.25rem;
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.config-row-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.config-row-actions button {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.empty-config-message {
+  margin: 0;
+  color: #607086;
+}
+
+.setup-complete-row {
+  align-self: end;
+  padding-bottom: 0.8rem;
+}
+
+.setup-network-list {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.setup-network-list.is-visible {
+  display: grid;
+}
+
+.setup-network-list button {
+  margin: 0;
+  border: 1px solid #d7e2ef;
+  background: #f8fbff;
+  color: #10243f;
+  text-align: left;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.setup-network-list strong,
+.setup-network-list small {
+  display: block;
+}
+
+.setup-network-list small {
+  margin-top: 3px;
+  color: #607086;
+  font-size: 0.82rem;
+}
+
+.system-danger-card {
+  grid-column: 1 / -1;
+}
+
+.system-danger-copy {
+  color: #607086;
+}
+
+.data-maintenance-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.data-clear-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1fr) minmax(220px, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.data-clear-form span,
+.data-clear-form small {
+  color: #607086;
+}
+
+.data-clear-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+}
+
+.data-clear-form button {
+  background: #b42318;
+}
+
+.data-clear-form small {
+  grid-column: 1 / -1;
+  min-height: 1rem;
+}
+
+.system-links {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.system-links a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: start;
+  padding: 0.9rem;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #10243f;
+  background: #f7f9fc;
+  border: 1px solid #e2e9f2;
+}
+
+.system-links a:hover {
+  border-color: #b7cae3;
+  background: #fafdff;
+}
+
+.system-links a > span {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #eff5ff;
+  color: #1769c2;
+}
+
+.system-links svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.system-links strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.system-links small {
+  color: #607086;
+  line-height: 1.35;
+}
+
+.firmware-intro {
+  align-items: center;
+}
+
+.firmware-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: #eaf6ef;
+  color: #1b7a43;
+  border: 1px solid #c8e8d3;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.firmware-state-pill.is-warning {
+  background: #fff8ed;
+  color: #8a4c05;
+  border-color: #f0d7ad;
+}
+
+.firmware-state-pill svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.firmware-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 1rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.firmware-config-card,
+.firmware-summary-card {
+  grid-column: span 1;
+}
+
+.firmware-next-card {
+  grid-column: 1 / -1;
+}
+
+.firmware-url-box {
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid #dfe6ef;
+  background: #f7f9fc;
+}
+
+.firmware-url-box code {
+  display: block;
+  color: #10243f;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.firmware-actions {
+  margin-top: 1rem;
+}
+
+.firmware-secret-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.firmware-toolchain-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border: 1px solid #dfe6ef;
+  border-radius: 14px;
+  background: #f7f9fc;
+}
+
+.firmware-toolchain-panel > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.firmware-toolchain-panel strong {
+  color: #10243f;
+}
+
+.firmware-toolchain-panel span {
+  color: #607086;
+  line-height: 1.35;
+}
+
+.firmware-toolchain-panel button {
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.firmware-output-card {
+  grid-column: 1 / -1;
+}
+
+.firmware-output {
+  min-height: 180px;
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid #dfe6ef;
+  background: #0d1b2d;
+  color: #dce9f7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.firmware-status-panel {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #fff8ed;
+  border: 1px solid #f0d7ad;
+}
+
+.firmware-status-panel strong {
+  color: #8a4c05;
+}
+
+.firmware-status-panel p {
+  margin: 0;
+  color: #607086;
+  line-height: 1.45;
+}
+
+.firmware-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.firmware-summary-grid > div {
+  min-width: 0;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #e2e9f2;
+}
+
+.firmware-summary-grid span,
+.firmware-summary-grid strong {
+  display: block;
+}
+
+.firmware-summary-grid span {
+  color: #607086;
+  font-size: 0.86rem;
+}
+
+.firmware-summary-grid strong {
+  margin-top: 0.25rem;
+  color: #10243f;
+  overflow-wrap: anywhere;
+}
+
+.firmware-workflow-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.firmware-workflow-list > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #e2e9f2;
+}
+
+.firmware-workflow-list span {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #1769c2;
+  color: #fff;
+  font-weight: 800;
+}
+
+.firmware-workflow-list strong {
+  color: #10243f;
+}
+
+.firmware-workflow-list small {
+  color: #607086;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .system-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+
+  .data-clear-form {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room-meta-grid {
+    grid-template-columns: minmax(0, 1fr) 86px 92px;
+  }
+
+  .room-icon-menu {
+    right: 0;
+    width: min(246px, calc(100vw - 56px));
+  }
+
+  .system-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .system-form-actions button,
+  .system-form-actions a {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .system-form-actions span {
+    flex-basis: 100%;
+  }
+
+  .system-links {
+    grid-template-columns: 1fr;
+  }
+
+  .firmware-state-pill {
+    justify-self: start;
+    white-space: normal;
+  }
+
+  .firmware-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 1rem;
+  }
+
+  .firmware-summary-grid,
+  .firmware-workflow-list,
+  .firmware-secret-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .firmware-toolchain-panel {
+    display: grid;
+  }
+
+  .firmware-toolchain-panel button {
+    width: 100%;
+  }
+
+  .config-list-row {
+    grid-template-columns: 1fr;
+  }
+
+  .config-row-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.system-card-copy {
+  margin-top: 0;
+  color: #607086;
+}
+
+.homestatus-time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.homestatus-url-box {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.8rem;
+  border-radius: 14px;
+  background: #f7f9fc;
+  border: 1px solid #dfe6ef;
+}
+
+.homestatus-url-box span {
+  color: #607086;
+  font-size: 0.9rem;
+}
+
+.homestatus-url-box a {
+  color: #1769c2;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .homestatus-time-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fix 11: areas/rooms layout and visual icon pickers */
+@media (min-width: 1080px) {
+  .system-areas-card,
+  .system-rooms-card {
+    grid-column: span 1 !important;
+  }
+}
+
+.system-room-devices-card {
+  display: none !important;
+}
+
+.config-list-row--with-icon {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.config-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 14px;
+  background: #edf5ff;
+  color: #1769c2;
+  flex: 0 0 auto;
+}
+
+.config-list-icon svg,
+.room-icon-button svg,
+.room-icon-menu svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area-icon-picker .room-icon-button,
+.room-icon-picker .room-icon-button {
+  min-height: 46px;
+}
+
+@media (max-width: 720px) {
+  .config-list-row--with-icon {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .config-list-row--with-icon .config-row-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Fix 15: tidy mobile forms and stable configuration cards. */
+.system-grid,
+.system-quick-links {
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .system-grid,
+  .system-quick-links.section-standalone {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .notification-grid,
+  .room-meta-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .system-form-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-items: stretch !important;
+  }
+
+  .system-form-actions button,
+  .system-form-actions a {
+    width: 100% !important;
+    min-height: 48px;
+    white-space: normal !important;
+  }
+
+  .room-icon-menu {
+    right: auto !important;
+    left: 0 !important;
+    width: min(280px, calc(100vw - 48px)) !important;
+  }
+}

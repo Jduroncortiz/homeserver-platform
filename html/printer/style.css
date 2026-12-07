@@ -1,0 +1,146 @@
+.printer-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(360px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.printer-panel {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.06);
+  padding: 1.25rem;
+}
+
+.printer-panel h2 {
+  margin-top: 0;
+  color: #1e3a5f;
+}
+
+.printer-config-panel summary {
+  cursor: pointer;
+  color: #1e3a5f;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.printer-config-panel[open] summary {
+  margin-bottom: 1rem;
+}
+
+.printer-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.printer-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.printer-field label {
+  font-weight: 600;
+}
+
+.printer-field input,
+.printer-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem;
+  border: 1px solid #cfd7e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+}
+
+.printer-status {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  background: #fff3cd;
+  color: #664d03;
+  font-weight: 600;
+}
+
+.status-pill.ok {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-pill.error {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.printer-help {
+  color: #556070;
+  font-size: 0.95rem;
+}
+
+.dropzone {
+  border: 2px dashed #8aa4c1;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  background: #f7faff;
+}
+
+.dropzone.dragover {
+  border-color: #1e90ff;
+  background: #eaf4ff;
+}
+
+.preview {
+  min-height: 540px;
+  background: #111827;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview iframe {
+  width: calc(100% - 2rem);
+  height: 500px;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+}
+
+.printer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.secondary-button {
+  background: #6c757d;
+}
+
+.secondary-button:hover {
+  background: #5c636a;
+}
+
+@media (max-width: 900px) {
+  .printer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    min-height: 360px;
+  }
+
+  .preview iframe {
+    height: 340px;
+  }
+}

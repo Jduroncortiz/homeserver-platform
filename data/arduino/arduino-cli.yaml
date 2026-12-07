@@ -1,0 +1,12 @@
+board_manager:
+  additional_urls:
+    - https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+    - https://arduino.esp8266.com/stable/package_esp8266com_index.json
+directories:
+  data: '/var/lib/homeserver/arduino/data'
+  downloads: '/var/lib/homeserver/arduino/downloads'
+  user: '/var/lib/homeserver/arduino/user'
+library:
+  enable_unsafe_install: false
+logging:
+  level: info

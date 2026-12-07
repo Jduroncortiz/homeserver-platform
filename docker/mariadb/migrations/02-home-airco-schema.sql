@@ -1,0 +1,34 @@
+USE home;
+
+CREATE TABLE IF NOT EXISTS airco_status (
+  id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+  setpoint DECIMAL(4,1) NULL,
+  working TINYINT(1) NOT NULL DEFAULT 0,
+  mode VARCHAR(16) NOT NULL DEFAULT 'auto',
+  fan_status VARCHAR(16) NOT NULL DEFAULT 'AUTO',
+  sleep_status TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO airco_status (id, setpoint, working, mode, fan_status, sleep_status)
+SELECT 1, 24.0, 0, 'auto', 'AUTO', 0
+WHERE NOT EXISTS (SELECT 1 FROM airco_status WHERE id = 1);
+
+CREATE TABLE IF NOT EXISTS airco_temphum (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  time_stamp DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  tempRoom DECIMAL(5,2) NULL,
+  humRoom DECIMAL(5,2) NULL,
+  tempLiving DECIMAL(5,2) NULL,
+  humLiving DECIMAL(5,2) NULL
+);
+
+CREATE TABLE IF NOT EXISTS airco_schedule (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  action VARCHAR(16) NOT NULL,
+  setpoint DECIMAL(4,1) NULL,
+  fan_speed VARCHAR(16) NULL,
+  starting_time DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_airco_schedule_starting_time (starting_time)
+);

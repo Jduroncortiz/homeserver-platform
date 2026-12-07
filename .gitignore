@@ -1,0 +1,35 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.recovery
+**/secrets.h
+data/tado/tokens.json
+
+# Runtime & upload directories (keep .gitkeep only)
+data/tado/*
+!data/tado/.gitkeep
+data/print-jobs/*
+!data/print-jobs/.gitkeep
+data/backups/*
+!data/backups/.gitkeep
+data/firmware-build/
+data/arduino/*
+!data/arduino/arduino-cli.yaml
+html/ap/upload/*
+!html/ap/upload/.gitkeep
+
+# Node & Arduino build outputs
+node_modules/
+server/node_modules/
+wol-server/node_modules/
+*.bin
+*.elf
+*.hex
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
