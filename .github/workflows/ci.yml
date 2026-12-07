@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Bootstrap Contract, Compose & PHP Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Lint all PHP endpoints & views
+        run: |
+          find html -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Check for merge conflict markers
+        run: bash scripts/check-conflict-markers.sh
+
+      - name: Validate Compose, SQL migrations & recovery contract
+        run: bash scripts/recovery-validate.sh
