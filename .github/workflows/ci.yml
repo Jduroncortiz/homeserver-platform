@@ -39,10 +39,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Python 3.12 for ESP32 esptool dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Cache Arduino CLI cores & libraries
         uses: actions/cache@v4
         with:
           path: |
+            ~/.cache/pip
             ~/.arduino15
             ~/Arduino/libraries
           key: ${{ runner.os }}-arduino-cli-v1-${{ hashFiles('firmware/**') }}
@@ -51,7 +57,8 @@ jobs:
 
       - name: Install Arduino CLI 1.4.1, ESP32/ESP8266 cores & libraries
         run: |
-          sudo apt-get update && sudo apt-get install -y python3-serial
+          python -m pip install --upgrade pip
+          pip install "esptool==4.5.1"
           mkdir -p "$HOME/.local/bin"
           curl -fsSL https://downloads.arduino.cc/arduino-cli/arduino-cli_1.4.1_Linux_64bit.tar.gz \
             | tar -xz -C "$HOME/.local/bin"
