@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -30,3 +30,80 @@ jobs:
 
       - name: Validate Compose, SQL migrations & recovery contract
         run: bash scripts/recovery-validate.sh
+
+  firmware:
+    name: ESP32 & ESP8266 Firmware Compile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Arduino CLI cores & libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: ${{ runner.os }}-arduino-cli-v1-${{ hashFiles('firmware/**') }}
+          restore-keys: |
+            ${{ runner.os }}-arduino-cli-v1-
+
+      - name: Install Arduino CLI 1.4.1, ESP32/ESP8266 cores & libraries
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://downloads.arduino.cc/arduino-cli/arduino-cli_1.4.1_Linux_64bit.tar.gz \
+            | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls \
+            https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json \
+            https://arduino.esp8266.com/stable/package_esp8266com_index.json
+
+          arduino-cli core update-index
+          if ! arduino-cli core list | grep -q "esp32:esp32"; then
+            arduino-cli core install esp32:esp32@2.0.17
+          fi
+          if ! arduino-cli core list | grep -q "esp8266:esp8266"; then
+            arduino-cli core install esp8266:esp8266@3.1.2
+          fi
+
+          arduino-cli lib update-index
+          arduino-cli lib install \
+            "ArduinoJson@6.21.5" \
+            "ArduinoWebsockets@0.5.4" \
+            "DHT sensor library@1.4.6" \
+            "Adafruit Unified Sensor@1.1.14" \
+            "IRremote@4.4.3" \
+            "IRremoteESP8266@2.8.6" \
+            "ESP_EEPROM@2.2.1"
+
+      - name: Compile all 4 ESP32 & ESP8266 WebSocket firmwares
+        run: |
+          mkdir -p /tmp/fw-build /tmp/fw-dist
+          compile_sketch() {
+            local dir="$1"
+            local fqbn="$2"
+            echo "=== Compiling ${dir} (${fqbn}) ==="
+            rm -rf "/tmp/fw-build/${dir}"
+            cp -r "firmware/${dir}" "/tmp/fw-build/${dir}"
+            cp "/tmp/fw-build/${dir}/secrets.example.h" "/tmp/fw-build/${dir}/secrets.h"
+            mkdir -p "/tmp/fw-dist/${dir}"
+            arduino-cli compile \
+              --fqbn "${fqbn}" \
+              --output-dir "/tmp/fw-dist/${dir}" \
+              "/tmp/fw-build/${dir}"
+          }
+
+          compile_sketch "websocket_firm_1_0_0_ir_led_strip" "esp32:esp32:esp32"
+          compile_sketch "websocket_firm_1_2_3_greenhouse"   "esp32:esp32:esp32"
+          compile_sketch "websocket_firm_1_4_6_airco"        "esp8266:esp8266:nodemcuv2"
+          compile_sketch "websocket_firm_2_0_switch"         "esp8266:esp8266:nodemcuv2"
+
+      - name: Upload compiled ESP32 & ESP8266 firmware binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: homeserver-esp-firmware-binaries
+          path: /tmp/fw-dist/*/*.bin
