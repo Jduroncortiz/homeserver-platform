@@ -88,27 +88,53 @@ jobs:
             "IRremoteESP8266@2.8.6" \
             "ESP_EEPROM@2.2.1"
 
-      - name: Compile all 4 ESP32 & ESP8266 WebSocket firmwares
+      - name: Compile ESP32 IR LED Strip Firmware
         run: |
-          mkdir -p /tmp/fw-build /tmp/fw-dist
-          compile_sketch() {
-            local dir="$1"
-            local fqbn="$2"
-            echo "=== Compiling ${dir} (${fqbn}) ==="
-            rm -rf "/tmp/fw-build/${dir}"
-            cp -r "firmware/${dir}" "/tmp/fw-build/${dir}"
-            mv "/tmp/fw-build/${dir}/secrets.example.h" "/tmp/fw-build/${dir}/secrets.h"
-            mkdir -p "/tmp/fw-dist/${dir}"
-            arduino-cli compile \
-              --fqbn "${fqbn}" \
-              --output-dir "/tmp/fw-dist/${dir}" \
-              "/tmp/fw-build/${dir}"
-          }
+          mkdir -p /tmp/fw-build /tmp/fw-dist/websocket_firm_1_0_0_ir_led_strip
+          cp -r firmware/websocket_firm_1_0_0_ir_led_strip /tmp/fw-build/
+          mv /tmp/fw-build/websocket_firm_1_0_0_ir_led_strip/secrets.example.h /tmp/fw-build/websocket_firm_1_0_0_ir_led_strip/secrets.h
+          if ! arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir /tmp/fw-dist/websocket_firm_1_0_0_ir_led_strip /tmp/fw-build/websocket_firm_1_0_0_ir_led_strip > /tmp/compile.log 2>&1; then
+            cat /tmp/compile.log
+            ERR=$(tail -n 25 /tmp/compile.log | tr '\n' ' ' | sed 's/%/%25/g')
+            echo "::error title=ir_led_strip compile failed::${ERR}"
+            exit 1
+          fi
 
-          compile_sketch "websocket_firm_1_0_0_ir_led_strip" "esp32:esp32:esp32"
-          compile_sketch "websocket_firm_1_2_3_greenhouse"   "esp32:esp32:esp32"
-          compile_sketch "websocket_firm_1_4_6_airco"        "esp8266:esp8266:nodemcuv2"
-          compile_sketch "websocket_firm_2_0_switch"         "esp8266:esp8266:nodemcuv2"
+      - name: Compile ESP32 Greenhouse Firmware
+        run: |
+          mkdir -p /tmp/fw-dist/websocket_firm_1_2_3_greenhouse
+          cp -r firmware/websocket_firm_1_2_3_greenhouse /tmp/fw-build/
+          mv /tmp/fw-build/websocket_firm_1_2_3_greenhouse/secrets.example.h /tmp/fw-build/websocket_firm_1_2_3_greenhouse/secrets.h
+          if ! arduino-cli compile --fqbn esp32:esp32:esp32 --output-dir /tmp/fw-dist/websocket_firm_1_2_3_greenhouse /tmp/fw-build/websocket_firm_1_2_3_greenhouse > /tmp/compile.log 2>&1; then
+            cat /tmp/compile.log
+            ERR=$(tail -n 25 /tmp/compile.log | tr '\n' ' ' | sed 's/%/%25/g')
+            echo "::error title=greenhouse compile failed::${ERR}"
+            exit 1
+          fi
+
+      - name: Compile ESP8266 Airco IR Firmware
+        run: |
+          mkdir -p /tmp/fw-dist/websocket_firm_1_4_6_airco
+          cp -r firmware/websocket_firm_1_4_6_airco /tmp/fw-build/
+          mv /tmp/fw-build/websocket_firm_1_4_6_airco/secrets.example.h /tmp/fw-build/websocket_firm_1_4_6_airco/secrets.h
+          if ! arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 --output-dir /tmp/fw-dist/websocket_firm_1_4_6_airco /tmp/fw-build/websocket_firm_1_4_6_airco > /tmp/compile.log 2>&1; then
+            cat /tmp/compile.log
+            ERR=$(tail -n 25 /tmp/compile.log | tr '\n' ' ' | sed 's/%/%25/g')
+            echo "::error title=airco compile failed::${ERR}"
+            exit 1
+          fi
+
+      - name: Compile ESP8266 Smart Switch Firmware
+        run: |
+          mkdir -p /tmp/fw-dist/websocket_firm_2_0_switch
+          cp -r firmware/websocket_firm_2_0_switch /tmp/fw-build/
+          mv /tmp/fw-build/websocket_firm_2_0_switch/secrets.example.h /tmp/fw-build/websocket_firm_2_0_switch/secrets.h
+          if ! arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 --output-dir /tmp/fw-dist/websocket_firm_2_0_switch /tmp/fw-build/websocket_firm_2_0_switch > /tmp/compile.log 2>&1; then
+            cat /tmp/compile.log
+            ERR=$(tail -n 25 /tmp/compile.log | tr '\n' ' ' | sed 's/%/%25/g')
+            echo "::error title=switch compile failed::${ERR}"
+            exit 1
+          fi
 
       - name: Upload compiled ESP32 & ESP8266 firmware binaries
         uses: actions/upload-artifact@v4
