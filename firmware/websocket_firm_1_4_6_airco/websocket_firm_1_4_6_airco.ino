@@ -377,7 +377,7 @@ void handleSet(JsonObject payload) {
       We persist and ACK it, but we do not send the IR MODE command here
       until the web UI stores real AC operating modes.
     */
-    currentState.mode = String(payload["mode"] | currentState.mode);
+    currentState.mode = String(payload["mode"] | currentState.mode.c_str());
     stateChanged = true;
     note = "controller mode persisted; no IR mode command sent";
   }
@@ -399,7 +399,7 @@ void handleUpdate(JsonObject payload) {
   }
 
   if (payload.containsKey("fan")) {
-    currentState.fan = String(payload["fan"] | currentState.fan);
+    currentState.fan = String(payload["fan"] | currentState.fan.c_str());
   }
 
   if (payload.containsKey("sleep")) {
@@ -407,7 +407,7 @@ void handleUpdate(JsonObject payload) {
   }
 
   if (payload.containsKey("mode")) {
-    currentState.mode = String(payload["mode"] | currentState.mode);
+    currentState.mode = String(payload["mode"] | currentState.mode.c_str());
   }
 
   saveStateToPrefs();

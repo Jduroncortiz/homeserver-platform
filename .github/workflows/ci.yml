@@ -90,7 +90,7 @@ jobs:
             echo "=== Compiling ${dir} (${fqbn}) ==="
             rm -rf "/tmp/fw-build/${dir}"
             cp -r "firmware/${dir}" "/tmp/fw-build/${dir}"
-            cp "/tmp/fw-build/${dir}/secrets.example.h" "/tmp/fw-build/${dir}/secrets.h"
+            mv "/tmp/fw-build/${dir}/secrets.example.h" "/tmp/fw-build/${dir}/secrets.h"
             mkdir -p "/tmp/fw-dist/${dir}"
             arduino-cli compile \
               --fqbn "${fqbn}" \
