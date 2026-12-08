@@ -51,9 +51,9 @@ jobs:
             ~/.cache/pip
             ~/.arduino15
             ~/Arduino/libraries
-          key: ${{ runner.os }}-arduino-cli-v1-${{ hashFiles('firmware/**') }}
+          key: ${{ runner.os }}-arduino-cli-v2-${{ hashFiles('firmware/**') }}
           restore-keys: |
-            ${{ runner.os }}-arduino-cli-v1-
+            ${{ runner.os }}-arduino-cli-v2-
 
       - name: Install Arduino CLI 1.4.1, ESP32/ESP8266 cores & libraries
         run: |
@@ -84,7 +84,7 @@ jobs:
             "ArduinoWebsockets@0.5.4" \
             "DHT sensor library@1.4.6" \
             "Adafruit Unified Sensor@1.1.14" \
-            "IRremote@4.4.3" \
+            "IRremote@4.5.0" \
             "IRremoteESP8266@2.8.6" \
             "ESP_EEPROM@2.2.1"
 
