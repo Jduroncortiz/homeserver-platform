@@ -3,8 +3,12 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   validate:
@@ -141,3 +145,22 @@ jobs:
         with:
           name: homeserver-esp-firmware-binaries
           path: /tmp/fw-dist/*/*.bin
+
+      - name: Attach compiled ESP32 & ESP8266 .bin firmwares to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p /tmp/release-bins
+          cp /tmp/fw-dist/websocket_firm_1_0_0_ir_led_strip/websocket_firm_1_0_0_ir_led_strip.ino.bin /tmp/release-bins/websocket_firm_1_0_0_ir_led_strip_esp32.bin
+          cp /tmp/fw-dist/websocket_firm_1_2_3_greenhouse/websocket_firm_1_2_3_greenhouse.ino.bin /tmp/release-bins/websocket_firm_1_2_3_greenhouse_esp32.bin
+          cp /tmp/fw-dist/websocket_firm_1_4_6_airco/websocket_firm_1_4_6_airco.ino.bin /tmp/release-bins/websocket_firm_1_4_6_airco_esp8266.bin
+          cp /tmp/fw-dist/websocket_firm_2_0_switch/websocket_firm_2_0_switch.ino.bin /tmp/release-bins/websocket_firm_2_0_switch_esp8266.bin
+          for i in 1 2 3 4 5; do
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" /tmp/release-bins/*.bin --clobber
+              break
+            fi
+            sleep 3
+          done
