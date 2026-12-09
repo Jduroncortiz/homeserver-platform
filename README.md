@@ -1,5 +1,6 @@
 # HomeServer Platform — Self-Hosted Home Automation, SCADA & IoT Suite
 
+[![CI](https://github.com/Jduroncortiz/homeserver-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Jduroncortiz/homeserver-platform/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Docker Compose](https://img.shields.io/badge/Deployment-Docker%20Compose-2496ED.svg)](docker-compose.yml)
 [![Database: MariaDB 11](https://img.shields.io/badge/Database-MariaDB%2011%20(32%20Migrations)-003545.svg)](docker/mariadb/migrations/)

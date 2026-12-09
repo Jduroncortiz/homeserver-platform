@@ -208,6 +208,8 @@ bool sendConfiguredIrCode(const String& command) {
   if (command == "POWER") return sendRawCommand(rawData_power, sizeof(rawData_power) / sizeof(rawData_power[0]), "POWER");
   if (command == "BRIGHTNESS_UP") return sendRawCommand(rawData_brightnessUp, sizeof(rawData_brightnessUp) / sizeof(rawData_brightnessUp[0]), "BRIGHTNESS_UP");
   if (command == "BRIGHTNESS_DOWN") return sendRawCommand(rawData_brightnessDown, sizeof(rawData_brightnessDown) / sizeof(rawData_brightnessDown[0]), "BRIGHTNESS_DOWN");
+#else
+  (void)command;
 #endif
   return false;
 }
